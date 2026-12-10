@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1D1916" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark">
+<title>Glumbo</title>
+  <script type="module" crossorigin src="./assets/index-BqIsQ89I.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D57_r6-8.css">
+</head>
+<body>
+<div class="app" id="app">
+  <canvas class="paper" id="paperBg"></canvas>
+
+  <div class="view" id="v-bugun">
+    <div class="ahead"><div><div class="today-date" id="todayDate"></div><span class="logo" id="mName"></span></div><div class="hright"><button class="brbtn cfbtn" id="cfBtn" data-ta="cf_btn" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="cfDot" hidden></i></button><button class="brbtn" id="brBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17h6"/></svg><span data-t="rl_btn"></span></button><span class="hstreak" id="hStreak"></span></div></div>
+    <div class="notice" id="notice"></div>
+    <div class="cfstrip" id="cfStrip" hidden></div>
+    <div class="rlmenu" id="rlMenu" hidden><button id="rlBr"><b>≋</b><span data-t="rl_br"></span></button><button id="rlSh"><b>!</b><span data-t="rl_sh"></span></button><button id="rlOy"><b class="oyb">●</b><span data-t="rl_oy"></span></button></div>
+    <div class="stage" id="stage"><canvas id="main"></canvas><div class="bubble" id="bubble"></div><div class="postfeed" id="postFeed" hidden></div><div class="kriz" id="kriz" hidden></div><button class="updbtn" id="updBtn" data-t="ota_btn" hidden></button><button class="updbtn broffer" id="brOffer" data-t="br_offer" hidden></button><button class="updbtn broffer shoffer" id="shOffer" data-t="sh_offer" hidden></button><button class="updbtn bedbtn" id="bedBtn" data-t="bed_btn" hidden></button><button class="updbtn oyoffer" id="oyOffer" data-t="oy_offer" hidden></button><button class="grow" id="grow" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5E8E52" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z" fill="rgba(110,158,98,.25)"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z" fill="rgba(110,158,98,.25)"/></svg><span class="gw"><span id="growT"></span><i><b id="growB"></b></i></span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="sheet">
+      <div class="qbar" id="qBar" hidden><button class="qgo" id="qGo2"><small data-t="q_title"></small><span id="qTxt"></span></button><button class="qnx" id="qNext2" data-ta="q_other">↻</button></div>
+      <div class="moods" id="moods"></div>
+      <div class="topics" id="topics"></div>
+      <div class="inrow"><div class="tip" id="shredTip" hidden></div><textarea id="note" rows="1" maxlength="1000" data-tp="note_ph" data-ta="note_ph" autocomplete="off"></textarea><button class="shred mic" id="mic" aria-pressed="false" data-ta="mic_a"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="shred" id="shred" aria-pressed="false" data-ta="shred_a"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v6l-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5L6 12z"/><path d="M6 16l2-1 2 1.5 2-1.5 2 1.5 2-1.5 2 1v5H6z" opacity=".55"/></svg></button><button class="feed" id="feed" data-t="feed"></button></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-takvim" hidden><div class="scroll">
+    <div class="mnav"><button id="mPrev" data-ta="prev_m">‹</button><div class="vh" id="mTitle"></div><button id="mNext" data-ta="next_m">›</button></div>
+    <input class="search" id="search" data-tp="search_ph" data-ta="search_ph" type="search" autocomplete="off">
+    <div id="calWrap"><div class="dow" id="dow"></div><div class="grid" id="grid"></div></div>
+    <div class="res" id="results" hidden></div>
+    <div class="stat" id="stat"></div>
+    <div class="card" id="daycard"></div>
+    <button class="pbtn dark" id="letterBtn" style="align-self:flex-start"></button>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div></div>
+
+  <div class="view" id="v-bahce" hidden><div class="scroll">
+    <div class="vh" id="gTitle"></div>
+    <canvas class="garden" id="garden"></canvas>
+    <div class="gstats" id="gStats"></div>
+    <div id="topBox"></div>
+    <div class="card" id="compCard"></div>
+    <div class="card" id="goodCard"></div>
+    <div class="lbl" data-t="pix_lbl"></div>
+    <canvas class="pix" id="pix"></canvas>
+    <div class="card"><div class="t" id="fearT"></div><div class="s" id="fearS"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pbtn dark" id="shareBtn" data-t="share_btn"></button><button class="pbtn" id="kabinBtn" data-t="fk_btn"></button></div>
+  </div></div>
+
+  <div class="view" id="v-aliskanlik" hidden><div class="scroll">
+    <div class="hhead"><div class="vh" data-t="h_title"></div><button class="pbtn" id="hEdit"></button></div>
+    <div class="card hero"><div class="ringw"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" stroke="rgba(140,123,110,.16)"/><circle id="ring" cx="48" cy="48" r="44" stroke="#6E9E62" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset .6s"/></svg><canvas id="sproutC"></canvas></div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><div class="lbl" data-t="h_week"></div><div class="big" id="spPct"></div><div class="t" id="spT" style="font-size:14.5px"></div><div class="s" id="spS"></div></div></div>
+    <div class="hlist" id="habits"></div>
+    <button class="addbtn" id="hNew" data-t="h_new"></button>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="t" id="stT"></div><div class="s" data-t="st_14"></div></div><div class="strip" id="strip"></div><div class="s" id="stS"></div></div>
+  </div></div>
+
+  <div class="view" id="v-ben" hidden><div class="scroll">
+    <div class="me"><canvas id="meC"></canvas><div style="flex:1"><div class="lbl" data-t="me_name"></div><input id="nameIn" maxlength="14" data-ta="me_name" autocomplete="off"><div class="stat" id="meS"></div></div></div>
+    <div class="lbl" data-t="ward"></div>
+    <div class="ward" id="ward"></div>
+    <div class="lbl" data-t="corner"></div>
+    <div class="ward" id="corner"></div>
+    <div class="lbl" data-t="settings"></div>
+    <div class="set" id="settings"></div>
+  </div></div>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div>
+
+<div class="ovl lock" id="lock" hidden><canvas id="lockC"></canvas><div class="vh" id="lockT"></div><div id="lockBody"></div></div>
+<div class="ovl onb" id="onb" hidden>
+  <canvas id="onbC"></canvas>
+  <div class="vh" data-t="ob_hi"></div>
+  <p data-t="ob_text"></p>
+  <div class="lbl" data-t="ob_name"></div>
+  <input class="field" id="onbName" maxlength="14" autocomplete="off" data-ta="ob_name">
+  <div class="aibox"><b data-t="ob_ai_t"></b><span data-t="ob_ai_x"></span></div>
+  <button class="feed" id="onbYes" data-t="ob_yes"></button>
+  <button class="linkbtn" id="onbNo" data-t="ob_no"></button>
+  <button class="linkbtn" id="onbKod" style="margin-top:10px;color:#8A4458"></button>
+</div>
+<div class="ovl ortak" id="ortak" hidden><div class="orin"><button class="mini-x close" id="orX" aria-label="×">×</button><div id="orBody"></div></div></div>
+<div class="ovl breath shout" id="shout" hidden><canvas id="shoutC"></canvas><div class="vh" id="shT"></div><div class="stat" id="shS"></div><div class="brbar"><i id="shBar"></i></div><button class="linkbtn" id="shStop" data-t="br_stop"></button></div>
+<div class="ovl breath oyun" id="oyun" hidden><div class="oyhud"><b id="oyP">0</b><div class="brbar"><i id="oyBar"></i></div></div><div class="stat" id="oyS"></div><canvas id="oyunC"></canvas><div class="oyend" id="oyEnd" hidden></div><button class="linkbtn" id="oyStop" data-t="br_stop"></button></div>
+<div class="ovl breath" id="breath" hidden><canvas id="breathC"></canvas><div class="vh" id="brT"></div><div class="stat" id="brS"></div><div class="brbar"><i id="brBar"></i></div><button class="linkbtn" id="brStop" data-t="br_stop"></button></div>
+<div class="ovl modal" id="modal" hidden><div class="msheet" id="msheet"></div></div>
+</body>
+</html>
